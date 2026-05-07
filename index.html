@@ -26,40 +26,37 @@
                         <input type="text" id="t2NameInput" class="form-control" placeholder="Team 2">
                     </div>
                 </div>
-                <!-- <div class="mb-3"> -->
-                <div class="col-6 mb-3">
-                    <label class="form-label small fw-bold">Winning Score</label>
-                    <input type="number" id="winningScoreInput" class="form-control" value="500" min="100" max="1000" step="50" width="5">
-                </div>
 
-                <!-- <div class="mb-4">
-                    <label class="form-label small fw-bold d-block">Bag Rules</label>
-                    <div class="btn-group w-100" role="group">
-                        <input type="radio" class="btn-check" name="bagRule" id="bagNone" value="none">
-                        <label class="btn btn-outline-primary" for="bagNone">No Bags</label>
-                        <input type="radio" class="btn-check" name="bagRule" id="bagNoPenalty" value="no-penalty">
-                        <label class="btn btn-outline-primary" for="bagNoPenalty">No Penalty</label>
-                        <input type="radio" class="btn-check" name="bagRule" id="bagPenalty" value="penalty" checked>
-                        <label class="btn btn-outline-primary" for="bagPenalty">10-Bag Penalty</label>
+                <div class="row g-3 mb-3">
+
+                  <div class="col-4 mb-2">
+                      <label class="form-label small fw-bold">Winning Score</label>
+                      <input type="number" id="winningScoreInput" class="form-control" value="500" min="100" max="1000" step="50" width="5">
+                  </div>
+
+                  <div class="col-2 mb-2"></div>
+
+
+                  <div class="col-6 mb-2">
+                    <h6 class="mb-2">Game Options</h6>
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="checkbox" id="ruleBags" checked>
+                        <label class="form-check-label">Sandbags</label>
                     </div>
-                </div> -->
-
-                <div class="form-check form-switch mb-2">
-                    <input class="form-check-input" type="checkbox" id="ruleBags" checked>
-                    <label class="form-check-label">Sandbags</label>
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="checkbox" id="rule10for200" checked>
+                        <label class="form-check-label">10-for-200</label>
+                    </div>
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="checkbox" id="rule3Set" checked>
+                        <label class="form-check-label">3-Set Rule</label>
+                    </div>
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="checkbox" id="ruleBlind" checked>
+                        <label class="form-check-label">Blind Bids</label>
+                    </div>
                 </div>
-                <div class="form-check form-switch mb-2 col-6">
-                    <input class="form-check-input" type="checkbox" id="rule10for200" checked>
-                    <label class="form-check-label">10-for-200</label>
-                </div>
-                <div class="form-check form-switch mb-2 col-6">
-                    <input class="form-check-input" type="checkbox" id="rule3Set" checked>
-                    <label class="form-check-label">3-Set Rule</label>
-                </div>
-                <div class="form-check form-switch mb-2 col-6">
-                    <input class="form-check-input" type="checkbox" id="ruleBlind" checked>
-                    <label class="form-check-label">Blind Bids</label>
-                </div>
+              </div>
                 <!-- 
                 <div class="form-check form-switch mb-4">
                     <input class="form-check-input" type="checkbox" id="ruleNil" checked>
@@ -78,39 +75,82 @@
                 <div class="col-6 border-end">
                     <h4 id="displayT1Name">Team 1</h4>
                     <div id="scoreT1" class="score-display">0</div>
+                    <div id="bidT1Display" class="fw-bold fs-4">&nbsp;</div>
                     <div id="bagContainerT1" class="text-muted">Bags: <span id="bagsT1">0</span></div>
                     <div id="setsT1Display" class="text-danger fw-bold">Sets: 0</div>
+
                 </div>
                 <div class="col-6">
                     <h4 id="displayT2Name">Team 2</h4>
                     <div id="scoreT2" class="score-display">0</div>
+                    <div id="bidT2Display" class="fw-bold fs-4">&nbsp;</div>
                     <div id="bagContainerT2" class="text-muted">Bags: <span id="bagsT2">0</span></div>
                     <div id="setsT2Display" class="text-danger fw-bold">Sets: 0</div>
                 </div>
             </div>
 
-            <button class="btn btn-primary w-100 py-3 mb-4 shadow-sm fw-bold" onclick="app.showHandModal()">Record Hand</button>
+            <div class="row text-center mb-4">
+              <div class="col-6">
+                <button id="recordBids" class="btn btn-primary w-100 py-2 mb-4 shadow-sm fw-bold col-6" onclick="app.showModal('bids')">Record Bids</button>
+              </div>
+              <div class="col-6">
+                <button id="recordBooks" class="btn btn-success w-100 py-2 mb-4 shadow-sm fw-bold col-6" onclick="app.showModal('books')" disabled>Record Books</button>
+              </div>
+            </div>
+
+            <hr>
             
-            <h6 class="text-uppercase text-muted fw-bold">Hand History</h6>
-            <div id="historyList" class="list-group shadow-sm"></div>
+            <!-- <h6 class="text-uppercase text-muted fw-bold">Hand History</h6>
+            <div id="historyList" class="list-group shadow-sm"></div> -->
             
-            <button class="btn btn-outline-danger btn-sm w-100 mt-5" onclick="app.resetGame()">New Game</button>
+            <!-- Hand History and New Game Buttons | Single Row -->
+            <!-- <div class="row text-center mb-4">
+              <div class="col-6">
+                <button id="btnHistory" class="btn btn-outline-secondary btn-sm w-100 mt-3" onclick="app.showModal('history')">Hand History</button>
+              </div>
+              <div class="col-6">
+                <button id="btnNewGame" class="btn btn-outline-danger btn-sm w-100 mt-3" onclick="app.resetGame()">New Game</button>
+              </div>
+            </div> -->
+              
+            <!-- Hand History and New Game Buttons -->
+            <button id="btnHistory" class="btn btn-outline-secondary btn-sm w-100 mt-3" onclick="app.showModal('history')">Hand History</button>
+            <button id="btnNewGame" class="btn btn-outline-danger btn-sm w-100 mt-3" onclick="app.resetGame()">New Game</button>
+
         </div>
     </div>
 
-    <div class="modal fade" id="handModal" tabindex="-1">
+    <div class="modal fade" id="historyModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Enter Results</h5>
+                    <h5 class="modal-title">Hand History</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- <h6 class="text-uppercase text-muted fw-bold">Hand History</h6> -->
+                    <div id="historyList" class="list-group shadow-sm"></div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="bidModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Enter Team Bids</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <div class="row g-3">
                         <div class="col-6 border-end">
                             <label id="modalT1Name" class="form-label fw-bold small">Team 1</label>
-                            <input type="number" id="bidT1" class="form-control mb-2" placeholder="Bid" value="7" min="4" max="10" step="1">
-                            <input type="number" id="booksT1" class="form-control mb-2" placeholder="Books">
+                            <!-- <button id="bidT1Up" class="btn" onclick="app.changeValue('bidT1',1)">UP</button> -->
+                            <input type="number" id="bidT1" class="form-control mb-2" value="7" min="4" max="10" step="1">
+                            <!-- <button class="btn btn-outline-secondary px-2" type="button" onclick="changeValue('bidT1', -1)">-</button>
+                            <button class="btn btn-outline-secondary px-2" type="button" onclick="changeValue('bidT1', 1)">+</button> -->
                             <div class="form-check form-switch small">
                                 <input class="form-check-input" type="checkbox" id="blindT1">
                                 <label class="form-check-label">Blind</label>
@@ -118,8 +158,7 @@
                         </div>
                         <div class="col-6">
                             <label id="modalT2Name" class="form-label fw-bold small">Team 2</label>
-                            <input type="number" id="bidT2" class="form-control mb-2" placeholder="Bid" value="6" min="4" max="10" step="1">
-                            <input type="number" id="booksT2" class="form-control mb-2" placeholder="Books">
+                            <input type="number" id="bidT2" class="form-control mb-2" value="5" min="4" max="10" step="1">
                             <div class="form-check form-switch small">
                                 <input class="form-check-input" type="checkbox" id="blindT2">
                                 <label class="form-check-label">Blind</label>
@@ -128,11 +167,48 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button class="btn btn-success w-100 py-2" onclick="app.submitHand()">Save Hand</button>
+                    <button id="saveBid" class="btn btn-success w-100 py-2" onclick="app.submitBid()">Save Bid</button>
                 </div>
             </div>
         </div>
     </div>
+
+    <div class="modal fade" id="bookModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Enter Team Books</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-6 border-end">
+                            <label id="modalT1Namex" class="form-label fw-bold small">Team 1</label>
+                            <!-- <input type="number" id="bidT1x" class="form-control mb-2" disabled> -->
+                            <input type="number" id="booksT1" class="form-control mb-2" placeholder="Books" value="5" min="0" max="13">
+                            <!-- <div class="form-check form-switch small">
+                                <input class="form-check-input" type="checkbox" id="blindT1">
+                                <label class="form-check-label">Blind</label>
+                            </div> -->
+                        </div>
+                        <div class="col-6">
+                            <label id="modalT2Namex" class="form-label fw-bold small">Team 2</label>
+                            <!-- <input type="number" id="bidT2x" class="form-control mb-2" disabled> -->
+                            <input type="number" id="booksT2" class="form-control mb-2" placeholder="Books" value="5" min="0" max="13">
+                            <!-- <div class="form-check form-switch small">
+                                <input class="form-check-input" type="checkbox" id="blindT2">
+                                <label class="form-check-label">Blind</label>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="saveBooks" class="btn btn-success w-100 py-2" onclick="app.submitHand()">Save Hand</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="app.js"></script>

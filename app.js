@@ -3,7 +3,7 @@ const app = {
     modal: null,
 
     init() {
-        this.modal = new bootstrap.Modal(document.getElementById('handModal'));
+        this.modal = new bootstrap.Modal(document.getElementById('bidModal'));
         const saved = localStorage.getItem('spadesGame');
         if (saved) {
             this.game = JSON.parse(saved);
@@ -17,12 +17,10 @@ const app = {
         this.game = {
             settings: {
                 winningScore: parseInt(document.getElementById('winningScoreInput').value) || 500,
-                // bagRule: document.querySelector('input[name="bagRule"]:checked').value,
                 ruleBags: document.getElementById('ruleBags').checked,
                 rule10for200: document.getElementById('rule10for200').checked,
                 rule3Set: document.getElementById('rule3Set').checked,
                 ruleBlind: document.getElementById('ruleBlind').checked,
-                // ruleNil: document.getElementById('ruleNil').checked
             },
             teams: [
                 { name: document.getElementById('t1NameInput').value || "Team 1", score: 0, bags: 0, sets: 0 },
@@ -40,19 +38,11 @@ const app = {
         let res = { points: 0, bags: 0, set: false };
         const mult = isBlind ? 2 : 1;
 
-        // // Nil Bids
-        // if (bid === 0 && settings.ruleNil) {
-        //     if (books === 0) res.points = 100 * mult;
-        //     else { res.points = -100 * mult; res.set = true; }
-        //     return res;
-        // }
-
         // 10-for-200 Rule
         if (settings.rule10for200 && bid === 10 && books >= 10) {
             res.points = 200 * mult;
-                            res.bags = books - bid;
-                res.points += res.bags;
-
+            res.bags = books - bid;
+            res.points += res.bags;
             return res;
         }
 
@@ -69,6 +59,21 @@ const app = {
         }
         return res;
     },
+
+    submitBid() {
+        const bids = [parseInt(document.getElementById('bidT1').value), parseInt(document.getElementById('bidT2').value)];
+        const blinds = [document.getElementById('blindT1').checked, document.getElementById('blindT2').checked];
+
+        document.getElementById('bidT1Display').innerText = `Bid: ${bids[0]}`;
+        document.getElementById('bidT2Display').innerText = `Bid: ${bids[1]}`;
+        
+        document.getElementById('recordBids').disabled = true;
+        document.getElementById('recordBooks').disabled = false;
+        this.modal.hide();
+        this.saveAndRefresh();
+
+    },
+
 
     submitHand() {
         const bids = [parseInt(document.getElementById('bidT1').value), parseInt(document.getElementById('bidT2').value)];
@@ -92,6 +97,19 @@ const app = {
         });
 
         this.game.history.unshift({ bids, books, blinds, points, scores: [this.game.teams[0].score, this.game.teams[1].score] });
+        document.getElementById('recordBids').disabled = false;
+        document.getElementById('recordBooks').disabled = true;
+
+        document.getElementById('bidT1Display').innerHTML = "&nbsp";
+        document.getElementById('bidT2Display').innerHTML = "&nbsp";
+
+        // const newGameButton = document.getElementById('btnNewGame');
+        document.getElementById('btnNewGame').classList.toggle("btn-outline-danger");
+        document.getElementById('btnNewGame').classList.toggle("btn-danger");
+        // document.getElementById('btnNewGame').disabled = true;
+        document.getElementById('btnNewGame').disabled = true;
+
+
         this.modal.hide();
         this.checkGameOver();
         this.saveAndRefresh();
@@ -117,7 +135,7 @@ const app = {
         }
 
         if (winner) {
-            alert(`GAME OVER! ${winner} Wins!`);
+            // alert(`GAME OVER! ${winner} Wins!`);
             this.resetGame();
         }
     },
@@ -150,14 +168,42 @@ const app = {
                 <div>${h.points[0] > 0 ? '+' : ''}${h.points[0]}</div>
                 <div class="fw-bold">${h.scores[0]} | ${h.scores[1]}</div>
                 <div>${h.points[1] > 0 ? '+' : ''}${h.points[1]}</div>
-                <!-- <div>Bid ${h.bids[1]} (${h.books[1]})</div> -->
             </div>
         `).join('');
     },
 
-    showHandModal() {
+    // showHandModal() {
+    //     document.getElementById('modalT1Name').innerText = this.game.teams[0].name;
+    //     document.getElementById('modalT2Name').innerText = this.game.teams[1].name;
+    //     this.modal.show();
+    // },
+
+    showModal(type) {
+        // const [t1, t2] = this.game.teams;
+        const bids = [parseInt(document.getElementById('bidT1').value), parseInt(document.getElementById('bidT2').value)];
+
         document.getElementById('modalT1Name').innerText = this.game.teams[0].name;
         document.getElementById('modalT2Name').innerText = this.game.teams[1].name;
+        document.getElementById('modalT1Namex').innerText = this.game.teams[0].name;
+        document.getElementById('modalT2Namex').innerText = this.game.teams[1].name;
+
+        if (type === 'bids') {
+          this.modal = new bootstrap.Modal(document.getElementById('bidModal'));
+
+          document.getElementById('bidT1').value = 7;
+          document.getElementById('bidT2').value = 5;
+        } else if (type === 'books') {
+          this.modal = new bootstrap.Modal(document.getElementById('bookModal'));
+
+          // document.getElementById('bidT1x').value = `${bids[0]}`;
+          // document.getElementById('bidT2x').value = `${bids[1]}`;
+          // document.getElementById('bidT2x').innerText = `Bid: ${bids[1]}`;
+
+          document.getElementById('booksT1').value = bids[0];
+          document.getElementById('booksT2').value = bids[1];
+        } else if (type === 'history') {
+          this.modal = new bootstrap.Modal(document.getElementById('historyModal'));
+        }
         this.modal.show();
     },
 
@@ -185,7 +231,27 @@ const app = {
     resetGame() {
         localStorage.removeItem('spadesGame');
         location.reload();
-    }
+        
+        // document.getElementById('recordBids').disabled = true;
+        // document.getElementById('recordBooks').disabled = true;
+
+
+
+    },
+
+    // Generic function to increment or decrement a number input
+  changeValue(inputId, amount) {
+    const input = document.getElementById(inputId);
+    let currentValue = parseInt(input.value) || 0;
+    let newValue = currentValue + amount;
+    input.value = newValue;
+    document.getElementById(inputId).value = newValue;
+
+    // Optional: Keep the value within specified bounds
+    // if (newValue >= min && newValue <= max) {
+    //     input.value = newValue;
+    // }
+}
 };
 
 app.init();
