@@ -93,9 +93,11 @@ const app = {
             if (res.set) team.sets++;
 
             // 10-Bag Penalty & Reset Logic
-            if (this.game.settings.bagRule === 'penalty' && team.bags >= 10) {
+            // if (this.game.settings.bagRule === 'penalty' && team.bags >= 10) {
+            if (this.game.settings.ruleBags && team.bags >= 10) {
                 team.score -= 100;
-                team.bags = 0; // Reset exactly to zero
+                team.bags -= 10; // Subtract 10 bags, but keep excess
+                // team.bags = 0; // Reset exactly to zero
             }
         });
 
@@ -108,7 +110,7 @@ const app = {
         // document.getElementById('btnNewGame').classList.toggle("btn-outline-danger");
         // document.getElementById('btnNewGame').classList.toggle("btn-danger");
         // document.getElementById('btnNewGame').disabled = true;
-        document.getElementById('btnNewGame').disabled = true;
+        // document.getElementById('btnNewGame').disabled = true;
         
         
         this.toggleButtons('bids');
@@ -137,9 +139,9 @@ const app = {
         }
 
         if (winner) {
-            alert(`GAME OVER! ${winner} Wins!`);
-            this.toggleButtons('done');
+            // alert(`GAME OVER! ${winner} Wins!`);
             this.resetGame();
+            this.toggleButtons('done');
         }
     },
 
@@ -159,11 +161,38 @@ const app = {
         document.getElementById('setsT1Display').innerText = `Sets: ${t1.sets}`;
         document.getElementById('setsT2Display').innerText = `Sets: ${t2.sets}`;
 
-        // Hide bags if rule is "none"
-        const bagClass = this.game.settings.bagRule === 'none' ? 'd-none' : '';
+        // Hide bags if rule is turned off
+        const bagClass = this.game.settings.ruleBags ? '' : 'd-none';
         document.getElementById('bagContainerT1').className = `text-muted ${bagClass}`;
         document.getElementById('bagContainerT2').className = `text-muted ${bagClass}`;
+        
+        // Hide blind option if rule is turned off
+        const blindClass = this.game.settings.ruleBlind ? '' : 'd-none';
+        document.getElementById('blind1').className = `form-check form-switch small ${blindClass}`;
+        document.getElementById('blind2').className = `form-check form-switch small ${blindClass}`;
 
+        // Change Sets display based on 3-Set rule
+        const setClass = this.game.settings.rule3Set ? 'text-danger fw-bold' : '';
+        document.getElementById('setsT1Display').className = `${setClass}`;
+        document.getElementById('setsT2Display').className = `${setClass}`;
+        
+        // Show 10 bid with background highlight if 10-for-200 rule is on
+        if (this.game.settings.rule10for200) {
+            const bids = [document.getElementById('bidT1Display'), document.getElementById('bidT2Display')];
+
+            if (bids[0].textContent.includes('10')) {
+              document.getElementById('bidT1Display').style.backgroundColor = 'gold';
+            } else if (bids[1].textContent.includes('10')) {
+              document.getElementById('bidT2Display').style.backgroundColor = 'gold';
+            } else {
+              document.getElementById('bidT1Display').style.backgroundColor = '';
+              document.getElementById('bidT2Display').style.backgroundColor = '';
+            } 
+              
+              
+        }
+
+        
         // History
         const list = document.getElementById('historyList');
         list.innerHTML = this.game.history.map(h => `
@@ -213,7 +242,7 @@ const app = {
     resetGame() {
         localStorage.removeItem('spadesGame');
         location.reload();
-        this.toggleButtons('done');
+        // this.toggleButtons('done');
         
         // document.getElementById('recordBids').disabled = true;
         // document.getElementById('recordBooks').disabled = true;

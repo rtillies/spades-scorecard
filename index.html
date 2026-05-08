@@ -76,7 +76,8 @@
                     <h4 id="displayT1Name">Team 1</h4>
                     <div id="scoreT1" class="score-display">0</div>
                     <div id="bidT1Display" class="fw-bold fs-4">&nbsp;</div>
-                    <div id="bagContainerT1" class="text-muted">Bags: <span id="bagsT1">0</span></div>
+                    <div id="bagContainerT1" class="">Bags: <span id="bagsT1">0</span></div>
+                    <!-- <div id="bagContainerT1" class="text-muted">Bags: <span id="bagsT1">0</span></div> -->
                     <div id="setsT1Display" class="text-danger fw-bold">Sets: 0</div>
 
                 </div>
@@ -161,7 +162,7 @@
                             <input type="number" id="bidT1" class="form-control mb-2" value="7" min="4" max="10" step="1">
                             <!-- <button class="btn btn-outline-secondary px-2" type="button" onclick="changeValue('bidT1', -1)">-</button>
                             <button class="btn btn-outline-secondary px-2" type="button" onclick="changeValue('bidT1', 1)">+</button> -->
-                            <div class="form-check form-switch small">
+                            <div id="blind1" class="form-check form-switch small">
                                 <input class="form-check-input" type="checkbox" id="blindT1">
                                 <label class="form-check-label">Blind</label>
                             </div>
@@ -169,7 +170,7 @@
                         <div class="col-6">
                             <label id="modalT2Name" class="form-label fw-bold small">Team 2</label>
                             <input type="number" id="bidT2" class="form-control mb-2" value="5" min="4" max="10" step="1">
-                            <div class="form-check form-switch small">
+                            <div id="blind2" class="form-check form-switch small">
                                 <input class="form-check-input" type="checkbox" id="blindT2">
                                 <label class="form-check-label">Blind</label>
                             </div>
