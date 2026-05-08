@@ -11,6 +11,7 @@ const app = {
             document.getElementById('setupView').classList.add('d-none');
             document.getElementById('gameView').classList.remove('d-none');
         }
+        this.toggleButtons('bids');
     },
 
     startGame() {
@@ -31,6 +32,7 @@ const app = {
         this.saveAndRefresh();
         document.getElementById('setupView').classList.add('d-none');
         document.getElementById('gameView').classList.remove('d-none');
+        toggleButtons('bids');
     },
 
     // CORE SCORING ENGINE
@@ -67,8 +69,9 @@ const app = {
         document.getElementById('bidT1Display').innerText = `Bid: ${bids[0]}`;
         document.getElementById('bidT2Display').innerText = `Bid: ${bids[1]}`;
         
-        document.getElementById('recordBids').disabled = true;
-        document.getElementById('recordBooks').disabled = false;
+        // document.getElementById('recordBids').disabled = true;
+        // document.getElementById('recordBooks').disabled = false;
+        this.toggleButtons('books');
         this.modal.hide();
         this.saveAndRefresh();
 
@@ -97,19 +100,18 @@ const app = {
         });
 
         this.game.history.unshift({ bids, books, blinds, points, scores: [this.game.teams[0].score, this.game.teams[1].score] });
-        document.getElementById('recordBids').disabled = false;
-        document.getElementById('recordBooks').disabled = true;
-
+        
         document.getElementById('bidT1Display').innerHTML = "&nbsp";
         document.getElementById('bidT2Display').innerHTML = "&nbsp";
-
+        
         // const newGameButton = document.getElementById('btnNewGame');
-        document.getElementById('btnNewGame').classList.toggle("btn-outline-danger");
-        document.getElementById('btnNewGame').classList.toggle("btn-danger");
+        // document.getElementById('btnNewGame').classList.toggle("btn-outline-danger");
+        // document.getElementById('btnNewGame').classList.toggle("btn-danger");
         // document.getElementById('btnNewGame').disabled = true;
         document.getElementById('btnNewGame').disabled = true;
-
-
+        
+        
+        this.toggleButtons('bids');
         this.modal.hide();
         this.checkGameOver();
         this.saveAndRefresh();
@@ -135,7 +137,8 @@ const app = {
         }
 
         if (winner) {
-            // alert(`GAME OVER! ${winner} Wins!`);
+            alert(`GAME OVER! ${winner} Wins!`);
+            this.toggleButtons('done');
             this.resetGame();
         }
     },
@@ -172,12 +175,6 @@ const app = {
         `).join('');
     },
 
-    // showHandModal() {
-    //     document.getElementById('modalT1Name').innerText = this.game.teams[0].name;
-    //     document.getElementById('modalT2Name').innerText = this.game.teams[1].name;
-    //     this.modal.show();
-    // },
-
     showModal(type) {
         // const [t1, t2] = this.game.teams;
         const bids = [parseInt(document.getElementById('bidT1').value), parseInt(document.getElementById('bidT2').value)];
@@ -207,21 +204,6 @@ const app = {
         this.modal.show();
     },
 
-    // showModal(type) {
-    //     // Show/Hide inputs based on type ('bid' or 'books')
-    //     const bidInputs = document.querySelectorAll('.bid-input-group');
-    //     const bookInputs = document.querySelectorAll('.book-input-group');
-        
-    //     if (type === 'bid') {
-    //         bidInputs.forEach(el => el.classList.remove('d-none'));
-    //         bookInputs.forEach(el => el.classList.add('d-none'));
-    //     } else {
-    //         bidInputs.forEach(el => el.classList.add('d-none'));
-    //         bookInputs.forEach(el => el.classList.remove('d-none'));
-    //     }
-    //     this.modal.show();
-    // },
-
     resetModal() {
         ['bidT1', 'bidT2', 'booksT1', 'booksT2'].forEach(id => document.getElementById(id).value = '');
         document.getElementById('blindT1').checked = false;
@@ -231,12 +213,10 @@ const app = {
     resetGame() {
         localStorage.removeItem('spadesGame');
         location.reload();
+        this.toggleButtons('done');
         
         // document.getElementById('recordBids').disabled = true;
         // document.getElementById('recordBooks').disabled = true;
-
-
-
     },
 
     // Generic function to increment or decrement a number input
@@ -251,7 +231,38 @@ const app = {
     // if (newValue >= min && newValue <= max) {
     //     input.value = newValue;
     // }
-}
+  },
+
+  toggleButtons(type) {
+    const bidsBtn = document.getElementById('recordBids');
+    const booksBtn = document.getElementById('recordBooks');
+
+    if (type === 'bids') {
+      // Enable Bids button, disable Books button
+      bidsBtn.disabled = false;
+      bidsBtn.classList.add("btn-primary");
+      bidsBtn.classList.remove("btn-outline-primary");
+      booksBtn.disabled = true;
+      booksBtn.classList.remove("btn-success");
+      booksBtn.classList.add("btn-outline-success");
+    } else if (type === 'books') {
+      // Enable Books button, disable Bids button
+      booksBtn.disabled = false;
+      booksBtn.classList.add("btn-success");
+      booksBtn.classList.remove("btn-outline-success");
+      bidsBtn.disabled = true;
+      bidsBtn.classList.remove("btn-primary");
+      bidsBtn.classList.add("btn-outline-primary");
+    } else if (type === 'done') {
+      // Game is done, disable both buttons
+      bidsBtn.disabled = true;
+      bidsBtn.classList.remove("btn-primary");
+      bidsBtn.classList.add("btn-outline-primary");
+      booksBtn.disabled = true;
+      booksBtn.classList.remove("btn-success");
+      booksBtn.classList.add("btn-outline-success");
+    }
+  }
 };
 
 app.init();
